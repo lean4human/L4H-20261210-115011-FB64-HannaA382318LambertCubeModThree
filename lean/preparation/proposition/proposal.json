@@ -1,0 +1,129 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Work with formal power series $A,B\\in\\mathbb{Q}[[x]]$ having zero constant coefficients, and write $a(n)=[x^n]A(x)$ and $b(n)=[x^n]B(x)$.",
+      "id": "series-and-coefficients",
+      "lean_fragment": "def hannaA382318IsA (A : PowerSeries ℚ) : Prop :=\n  constantCoeff A = 0 ∧ A = X + hannaA382318LambertSum A ^ 3\n\ndef hannaA382318IsB (B : PowerSeries ℚ) : Prop :=\n  constantCoeff B = 0 ∧ B = X * (1 - X : PowerSeries ℚ)⁻¹ + hannaA382318LambertSum (B ^ 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a series $F$ with zero constant coefficient, define its Lambert sum by\n$$L(F)(x)=\\sum_{k\\ge1}F(x^k),\\qquad [x^m]L(F)=\\sum_{\\substack{1\\le k\\le m\\\\ k\\mid m}}[x^{m/k}]F.$$\nThe sum for $m=0$ is empty.",
+      "id": "lambert-sum",
+      "lean_fragment": "noncomputable def hannaA382318LambertSum (F : PowerSeries ℚ) : PowerSeries ℚ :=\n  mk fun m => ∑ n ∈ Finset.Icc 1 m, if n ∣ m then coeff (m / n) F else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$A=x+L(A)^3,\\qquad B=\\frac{x}{1-x}+L(B^3).$$",
+      "id": "a382318-equation",
+      "lean_fragment": "def hannaA382318IsA (A : PowerSeries ℚ) : Prop :=\n  constantCoeff A = 0 ∧ A = X + hannaA382318LambertSum A ^ 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$A=x+L(A)^3,\\qquad B=\\frac{x}{1-x}+L(B^3).$$\nIn the second equation the cube is formed before taking the Lambert sum.",
+      "id": "a382319-equation",
+      "lean_fragment": "def hannaA382318IsB (B : PowerSeries ℚ) : Prop :=\n  constantCoeff B = 0 ∧ B = X * (1 - X : PowerSeries ℚ)⁻¹ + hannaA382318LambertSum (B ^ 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that there exists a pair of formal power series satisfying the two defining equations.",
+      "id": "existence",
+      "lean_fragment": "(∃ A B, hannaA382318IsA A ∧ hannaA382318IsB B) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such pair, prove the following congruences, including that the coefficients occurring in them are integers:",
+      "id": "all-solution-pairs",
+      "lean_fragment": "∀ A B, hannaA382318IsA A → hannaA382318IsB B →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such pair, prove the following congruences, including that the coefficients occurring in them are integers:",
+      "id": "integer-coefficients",
+      "lean_fragment": "(∀ n : ℕ, ∃ u v : ℤ, coeff (3 * n) A = u ∧ coeff n B = v ∧ u ≡ v [ZMOD 3]) ∧\n        ∀ n : ℕ, 1 ≤ n → ∃ u v : ℤ, coeff (3 * n + 1) A = u ∧ coeff (3 * n + 2) A = v ∧\n          u ≡ 0 [ZMOD 3] ∧ v ≡ 0 [ZMOD 3]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(3n)\\equiv b(n)\\pmod{3}\\qquad(n\\ge0),$$",
+      "id": "multiple-of-three",
+      "lean_fragment": "(∀ n : ℕ, ∃ u v : ℤ, coeff (3 * n) A = u ∧ coeff n B = v ∧ u ≡ v [ZMOD 3])",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(3n+1)\\equiv0\\pmod{3},\\qquad a(3n+2)\\equiv0\\pmod{3}\\qquad(n\\ge1).$$",
+      "id": "residue-one",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → ∃ u v : ℤ, coeff (3 * n + 1) A = u ∧ coeff (3 * n + 2) A = v ∧\n          u ≡ 0 [ZMOD 3] ∧ v ≡ 0 [ZMOD 3]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(3n+1)\\equiv0\\pmod{3},\\qquad a(3n+2)\\equiv0\\pmod{3}\\qquad(n\\ge1).$$",
+      "id": "residue-two",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → ∃ u v : ℤ, coeff (3 * n + 1) A = u ∧ coeff (3 * n + 2) A = v ∧\n          u ≡ 0 [ZMOD 3] ∧ v ≡ 0 [ZMOD 3]",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bb2fcde462ab8a59c18eb4a2650410e61d0a9324",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target gives a coefficientwise Lambert operator over the rationals, requires a solution pair, and makes coefficient integrality part of the conclusion for every such pair.",
+      "credit": "Paul D. Hanna proposed the conjectures in OEIS A382318, whose entry is dated April 10, 2025. A382319 gives the reciprocal first clause. TrureTuring records the subsequent complete Lean proof at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "The conjectures connect two generating series defined by different placements of the cube in a Lambert sum. They ask for coefficient congruences in all three residue classes with the original index ranges.",
+      "statement": "Prove that there exists a pair of formal power series satisfying the two defining equations. For every such pair, prove the following congruences, including that the coefficients occurring in them are integers:\n$$a(3n)\\equiv b(n)\\pmod{3}\\qquad(n\\ge0),$$\n$$a(3n+1)\\equiv0\\pmod{3},\\qquad a(3n+2)\\equiv0\\pmod{3}\\qquad(n\\ge1).$$\nHere $n$ ranges over the natural numbers. The first congruence compares OEIS A382318 with OEIS A382319.",
+      "title": "Hanna’s OEIS A382318 conjectures on Lambert-series cubes modulo three"
+    },
+    "zh": {
+      "contribution": "冻结目标在有理形式幂级数上逐系数定义兰伯特和，要求存在解对，并对每一解对证明所用系数的整数性和原文三项同余。",
+      "credit": "Paul D. Hanna 在 OEIS A382318 提出原猜想，该条目署期为 2025 年 4 月 10 日。A382319 将第一项左右互换。TrureTuring 在固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 登记了后续完整 Lean 证明。",
+      "motivation": "两个生成函数分别在兰伯特求和之后和之前取立方。猜想按原文各自的下标范围，刻画三个剩余类中的系数模三同余。",
+      "statement": "证明满足上述两个生成函数方程的形式幂级数对存在，并证明任意这样的解对均满足以下同余式，其中出现的系数均为整数：\n$$a(3n)\\equiv b(n)\\pmod{3}\\qquad(n\\ge0),$$\n$$a(3n+1)\\equiv0\\pmod{3},\\qquad a(3n+2)\\equiv0\\pmod{3}\\qquad(n\\ge1).$$\n这里 $n$ 取遍自然数。第一项同余联系了 OEIS A382318 与 A382319。",
+      "title": "Hanna 的 OEIS A382318 兰伯特级数立方模三猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-115011-FB64-HannaA382318LambertCubeModThree",
+  "review_scope": {
+    "boundary_cases": "The Lambert coefficient at degree zero is an empty sum. The first congruence includes n equal to zero. The latter two require n at least one, excluding the degree-one exceptional term.",
+    "correspondence": {
+      "conclusion": "The target supplies an actual solution pair and proves all three congruences for every solution pair, with integer representatives for each involved coefficient.",
+      "correspondence": "The first Lean index block is the first A382318 clause. The second block contains the two A382318 zero-residue clauses in their original order and range.",
+      "definitions": "Both OEIS series start at degree one. Lean writes their Lambert sums via the positive divisor formula and names the companion generating series B.",
+      "hypotheses": "The two recognition predicates require the stated equations and zero constant coefficients. The formal inverse in the companion equation is of a series with constant coefficient one.",
+      "reviewer": "site-review--9joMX7MZGqEnDWRhF8aA8gYIFSAhmPMb65OgfStnCM",
+      "scope": "The A382319 reciprocal conjecture is the first conjunct by symmetry. The Kotesovec asymptotic and the archive’s general-prime extension are separate from the three original congruences.",
+      "source_statement": "The A382318 COMMENTS conjecture sentence contains the cross-series congruence for n at least zero and the two vanishing congruences for n at least one."
+    },
+    "dependencies": "Only the two defining equations, their zero constant normalizations, positive-divisor extraction and integer congruence are needed to formulate the frozen goal. The fixed upstream result is subsequent proof evidence.",
+    "domains": "Series and generating equations are over the rationals, coefficient indices are natural numbers, and congruences compare integer witnesses after coefficient identification.",
+    "nonvacuity": "The first conjunct requires a pair of simultaneous solutions of the two equations. The further universal conjunct tests every such pair, and integer equalities bind its witnesses to actual coefficients.",
+    "preparer": "site-publication-bb2fcde462ab8a59c18eb4a2650410e61d0a9324",
+    "reviewer": "site-review--9joMX7MZGqEnDWRhF8aA8gYIFSAhmPMb65OgfStnCM",
+    "source_sha256": "6a2e881aac842249ae2899b9550fa26bd25e3f39986beae5df0f88e5d7d1a83d",
+    "target_digest": "38aef70d6aeb982f32a94b91e0b77fb4cf706571ba8eff0a168061e0268874cb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A382318, COMMENTS (the sentence beginning “Conjectures:”), with OFFSET, FORMULA (1)–(3), and EXAMPLE / RELATED SERIES for the generating functions. A382319, FORMULA (1), supplies the companion equation.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna is credited for the original conjectures in OEIS A382318. A382319 restates the first congruence with its sides interchanged. TrureTuring records a complete Lean solution under the rational formal-power-series interpretation at the fixed revision 1161e97e2525bf5f234321685d4420c8c52f30a4, in D5.S1.Recurrence.Invariants.HannaLambertCubeModThree.result. The archived source does not contain a proof of the congruences.",
+    "revision": "bb2fcde462ab8a59c18eb4a2650410e61d0a9324",
+    "sha256": "6a2e881aac842249ae2899b9550fa26bd25e3f39986beae5df0f88e5d7d1a83d"
+  },
+  "source_digest": "6a2e881aac842249ae2899b9550fa26bd25e3f39986beae5df0f88e5d7d1a83d",
+  "sources": {
+    "README.md": {
+      "sha256": "6a2e881aac842249ae2899b9550fa26bd25e3f39986beae5df0f88e5d7d1a83d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\nnoncomputable def hannaA382318LambertSum (F : PowerSeries ℚ) : PowerSeries ℚ :=\n  mk fun m => ∑ n ∈ Finset.Icc 1 m, if n ∣ m then coeff (m / n) F else 0\n\ndef hannaA382318IsA (A : PowerSeries ℚ) : Prop :=\n  constantCoeff A = 0 ∧ A = X + hannaA382318LambertSum A ^ 3\n\ndef hannaA382318IsB (B : PowerSeries ℚ) : Prop :=\n  constantCoeff B = 0 ∧ B = X * (1 - X : PowerSeries ℚ)⁻¹ + hannaA382318LambertSum (B ^ 3)\n\ndef wishpool_target_prop : Prop :=\n  (∃ A B, hannaA382318IsA A ∧ hannaA382318IsB B) ∧\n    ∀ A B, hannaA382318IsA A → hannaA382318IsB B →\n      (∀ n : ℕ, ∃ u v : ℤ, coeff (3 * n) A = u ∧ coeff n B = v ∧ u ≡ v [ZMOD 3]) ∧\n        ∀ n : ℕ, 1 ≤ n → ∃ u v : ℤ, coeff (3 * n + 1) A = u ∧ coeff (3 * n + 2) A = v ∧\n          u ≡ 0 [ZMOD 3] ∧ v ≡ 0 [ZMOD 3]\n",
+    "state": "preparing",
+    "target_digest": "38aef70d6aeb982f32a94b91e0b77fb4cf706571ba8eff0a168061e0268874cb"
+  },
+  "target_id": "proposition"
+}

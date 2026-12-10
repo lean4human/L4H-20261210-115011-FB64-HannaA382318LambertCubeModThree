@@ -24,6 +24,30 @@
           "value": "这些猜想将两个由兰伯特级数隐式定义的生成函数联系起来，并刻画除特殊一次项外的三个下标剩余类中的模三同余规律。"
         }
       },
+      "review": {
+        "boundary_cases": "The Lambert coefficient at degree zero is an empty sum. The first congruence includes n equal to zero. The latter two require n at least one, excluding the degree-one exceptional term.",
+        "correspondence": {
+          "conclusion": "The target supplies an actual solution pair and proves all three congruences for every solution pair, with integer representatives for each involved coefficient.",
+          "correspondence": "The first Lean index block is the first A382318 clause. The second block contains the two A382318 zero-residue clauses in their original order and range.",
+          "definitions": "Both OEIS series start at degree one. Lean writes their Lambert sums via the positive divisor formula and names the companion generating series B.",
+          "hypotheses": "The two recognition predicates require the stated equations and zero constant coefficients. The formal inverse in the companion equation is of a series with constant coefficient one.",
+          "reviewer": "site-review--9joMX7MZGqEnDWRhF8aA8gYIFSAhmPMb65OgfStnCM",
+          "scope": "The A382319 reciprocal conjecture is the first conjunct by symmetry. The Kotesovec asymptotic and the archive’s general-prime extension are separate from the three original congruences.",
+          "source_statement": "The A382318 COMMENTS conjecture sentence contains the cross-series congruence for n at least zero and the two vanishing congruences for n at least one."
+        },
+        "dependencies": "Only the two defining equations, their zero constant normalizations, positive-divisor extraction and integer congruence are needed to formulate the frozen goal. The fixed upstream result is subsequent proof evidence.",
+        "domains": "Series and generating equations are over the rationals, coefficient indices are natural numbers, and congruences compare integer witnesses after coefficient identification.",
+        "evidence": {
+          "audit_sha256": "8b14c1579078c54c913baaa9471cbd7325281f0eaa4b30e1b557645bc43a1275",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5c1d07d583edaa62eefa1b56c6aff1d817958b20c449cab389fc1dbd8148d3db"
+        },
+        "nonvacuity": "The first conjunct requires a pair of simultaneous solutions of the two equations. The further universal conjunct tests every such pair, and integer equalities bind its witnesses to actual coefficients.",
+        "preparer": "site-publication-bb2fcde462ab8a59c18eb4a2650410e61d0a9324",
+        "reviewer": "site-review--9joMX7MZGqEnDWRhF8aA8gYIFSAhmPMb65OgfStnCM",
+        "source_sha256": "6a2e881aac842249ae2899b9550fa26bd25e3f39986beae5df0f88e5d7d1a83d",
+        "target_digest": "38aef70d6aeb982f32a94b91e0b77fb4cf706571ba8eff0a168061e0268874cb"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "bb2fcde462ab8a59c18eb4a2650410e61d0a9324",
         "sha256": "6a2e881aac842249ae2899b9550fa26bd25e3f39986beae5df0f88e5d7d1a83d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "38aef70d6aeb982f32a94b91e0b77fb4cf706571ba8eff0a168061e0268874cb"
     }
   }
