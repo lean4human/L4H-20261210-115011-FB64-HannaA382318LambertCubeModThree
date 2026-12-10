@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-115011-FB64-HannaA382318LambertCubeModThree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that there exists a pair of formal power series satisfying the two defining equations. For every such pair, prove the following congruences, including that the coefficients occurring in them are integers:\n$$a(3n)\\equiv b(n)\\pmod{3}\\qquad(n\\ge0),$$\n$$a(3n+1)\\equiv0\\pmod{3},\\qquad a(3n+2)\\equiv0\\pmod{3}\\qquad(n\\ge1).$$\nHere $n$ ranges over the natural numbers. The first congruence compares OEIS A382318 with OEIS A382319.",
+          "title": "Hanna’s OEIS A382318 conjectures on Lambert-series cubes modulo three",
+          "value": "The conjectures relate coefficients of two implicitly defined Lambert-series generating functions. They describe the residue pattern modulo three across all three index classes beyond the exceptional linear term."
+        },
+        "zh": {
+          "statement": "证明满足上述两个生成函数方程的形式幂级数对存在，并证明任意这样的解对均满足以下同余式，其中出现的系数均为整数：\n$$a(3n)\\equiv b(n)\\pmod{3}\\qquad(n\\ge0),$$\n$$a(3n+1)\\equiv0\\pmod{3},\\qquad a(3n+2)\\equiv0\\pmod{3}\\qquad(n\\ge1).$$\n这里 $n$ 取遍自然数。第一项同余联系了 OEIS A382318 与 A382319。",
+          "title": "Hanna 的 OEIS A382318 兰伯特级数立方模三猜想",
+          "value": "这些猜想将两个由兰伯特级数隐式定义的生成函数联系起来，并刻画除特殊一次项外的三个下标剩余类中的模三同余规律。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "A382318, COMMENTS (the sentence beginning “Conjectures:”), with OFFSET, FORMULA (1)–(3), and EXAMPLE / RELATED SERIES for the generating functions. A382319, FORMULA (1), supplies the companion equation.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna is credited for the original conjectures in OEIS A382318. A382319 restates the first congruence with its sides interchanged. TrureTuring records a complete Lean solution under the rational formal-power-series interpretation at the fixed revision 1161e97e2525bf5f234321685d4420c8c52f30a4, in D5.S1.Recurrence.Invariants.HannaLambertCubeModThree.result. The archived source does not contain a proof of the congruences.",
+        "revision": "bb2fcde462ab8a59c18eb4a2650410e61d0a9324",
+        "sha256": "6a2e881aac842249ae2899b9550fa26bd25e3f39986beae5df0f88e5d7d1a83d"
+      },
+      "state": "preparing",
+      "target_digest": "38aef70d6aeb982f32a94b91e0b77fb4cf706571ba8eff0a168061e0268874cb"
+    }
+  }
 }
