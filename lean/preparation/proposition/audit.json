@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The degree-zero coefficients are zero under the stated generating series convention. Offset 1 records the starting index.",
+      "clause": "series-and-coefficients",
+      "conclusion": "The definitions supply the two series whose coefficients appear in the congruences, with A and B kept in the original orientation.",
+      "definitions": "A names the A382318 generating series and B names A382319. In the target, coeff applied to a series retrieves its coefficient of the given degree.",
+      "dependencies": "The rational power-series ring provides coefficient extraction and natural powers. The congruence blocks use integer representatives of selected coefficients.",
+      "hypotheses": "Both OEIS FORMULA sections sum from degree one and thus have zero constant coefficients. Lean puts constantCoeff equal to zero in both predicates.",
+      "nonvacuity": "The first conjunct supplies an actual pair of these series, so the two predicates describe an inhabited class.",
+      "quantifiers": "A and B each range over rational formal power series, and a coefficient index is a natural number.",
+      "scope_and_credit": "This is the formal generating-series interpretation of Hanna’s two entries. The rational ambient ring implements it for the Lean target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero uses the empty interval from 1 through 0. All positive degrees have only finitely many contributing indices.",
+      "clause": "lambert-sum",
+      "conclusion": "The coefficientwise sum matches both the formal Lambert sum and the finite divisor expression in the frozen formulation.",
+      "definitions": "Substitution by x to the kth power contributes the coefficient of degree m divided by k when k divides m. Lean names this positive index n.",
+      "dependencies": "PowerSeries.mk constructs a series from its coefficients, and Finset.Icc gives the inclusive finite interval used in the sum.",
+      "hypotheses": "The formal substitution sum is used on zero-constant inputs. The two generating equations apply it to A and to B cubed, which also has zero constant term.",
+      "nonvacuity": "The finite coefficient sum defines a power series on every relevant input. The target separately requires a solution pair for the two equations.",
+      "quantifiers": "For each natural degree m, the inner index k ranges from 1 through m and contributes precisely when it divides m.",
+      "scope_and_credit": "The operator formalizes the summation in A382318 FORMULA (1) and A382319 FORMULA (1) under the same zero-constant convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Lambert sum has zero constant coefficient and its cube has no terms below degree three. The separate X is the degree-one contribution.",
+      "clause": "a382318-equation",
+      "conclusion": "Lean uses X plus the cube of the Lambert sum, matching A382318 FORMULA (1) and its coefficientwise rewrite in FORMULA (2).",
+      "definitions": "The Lambert operator is applied to A first. Its resulting formal power series is then raised to the third power.",
+      "dependencies": "The equation uses formal addition, cubic multiplication and the coefficientwise Lambert operator in the same rational series ring.",
+      "hypotheses": "The zero constant coefficient is required of A as in the degree-one generating series in A382318 FORMULA.",
+      "nonvacuity": "The existential pair in the target includes an A satisfying this entire predicate. The universal result therefore has an actual instance.",
+      "quantifiers": "For a proposed series A over the rationals, IsA requires the displayed equation and the vanishing constant term.",
+      "scope_and_credit": "This is Hanna’s A382318 defining equation. The reference to A382319 identifies the companion sequence used in the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The geometric term X times the inverse has zero constant coefficient and has coefficient one in each positive degree.",
+      "clause": "a382319-equation",
+      "conclusion": "Lean adds the Lambert sum of B cubed to X times the inverse of 1 minus X, matching A382319 FORMULA (1).",
+      "definitions": "Rename the A382319 entry’s local generating series A to B. Cubing after substitution at x to the kth power equals substituting into B cubed.",
+      "dependencies": "The formal inverse and Lambert operator give the displayed fraction and sum without requiring analytic convergence of power series.",
+      "hypotheses": "The companion generating series has constant coefficient zero. The constant coefficient of 1 minus X is one, so its formal inverse is defined.",
+      "nonvacuity": "The existential pair includes a B satisfying this entire predicate, alongside a series satisfying the A382318 predicate.",
+      "quantifiers": "For a proposed series B over the rationals, IsB requires the displayed companion equation and the vanishing constant term.",
+      "scope_and_credit": "The defining equation is Hanna’s A382319 FORMULA (1). Its distinct placement of the cube is preserved.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness must satisfy both equations and both degree-zero conditions, with the same normalizations as the coefficient claims.",
+      "clause": "existence",
+      "conclusion": "A claimed proof must exhibit a simultaneous solution pair to the two frozen recognition predicates.",
+      "definitions": "The predicates each include the zero constant term and the corresponding generating-function equation over the rationals.",
+      "dependencies": "The two generating equations are frozen in the preceding helper definitions. Existence precedes the entire universal block.",
+      "hypotheses": "Existence is the first top-level conjunct. It is an obligation of the proposition and is not assumed in advance.",
+      "nonvacuity": "This conjunct excludes the possibility that the universal congruences hold just because the class of pairs is empty.",
+      "quantifiers": "There is one existential quantification over A and B under a common conjunction of the two defining predicates.",
+      "scope_and_credit": "The OEIS entries present the two series. The frozen formulation makes their existence explicit as part of the formal obligation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The natural-number bounds filter index cases inside the universal block. They do not remove any pair of solutions from its scope.",
+      "clause": "all-solution-pairs",
+      "conclusion": "Every such pair must satisfy the cross-series congruence and the two vanishing congruences, with witnesses for the coefficients used.",
+      "definitions": "The words such pair refer to the zero-constant series satisfying the respective A382318 and A382319 equations.",
+      "dependencies": "The two definition predicates come from the preceding helper declarations. No equality of A and B or named solution is added as a premise.",
+      "hypotheses": "The only assumptions on each universally quantified pair are the two recognition predicates. Coefficient integrality is part of the conclusion.",
+      "nonvacuity": "The separate existence conjunct gives the universal claim content. The archive records these normalized equations as determining the two series uniquely.",
+      "quantifiers": "The target universally quantifies A and B and places both index blocks under the same pair of implications.",
+      "scope_and_credit": "The source names the two sequences and the frozen target expresses their coefficient claims for all solutions of their defining equations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The integer witnesses in the first block include degree zero. The second pair of witnesses is required at n at least one.",
+      "clause": "integer-coefficients",
+      "conclusion": "The first block provides integers for coeff (3*n) A and coeff n B. The second provides integers for both remaining coefficients of A in range.",
+      "definitions": "The coefficient equalities identify rational coefficients with cast integers. ZMOD 3 expresses congruence between the corresponding integers.",
+      "dependencies": "The coefficient equalities use the canonical cast from integers to rationals, while each modulus comparison is in the integers.",
+      "hypotheses": "The definitional hypotheses concern rational series. The statement does not presuppose that the coefficients in the displayed congruences are integral.",
+      "nonvacuity": "The witnesses are tied to actual coefficients by equality, so arbitrary integers satisfying a congruence cannot discharge the obligation.",
+      "quantifiers": "Each index block has its own two existential integer witnesses, chosen after the pair and the index are fixed.",
+      "scope_and_credit": "The source concerns integer sequences. The frozen text makes integrality explicit for the coefficients used, rather than asserting additional congruences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case n equal to zero compares the two zero constant coefficients and remains part of the quantifier.",
+      "clause": "multiple-of-three",
+      "conclusion": "The block asserts a(3n) congruent to b(n), which is the first A382318 COMMENTS clause in its original orientation.",
+      "definitions": "The witness u is the degree 3n coefficient of A and v is the degree n coefficient of B. The comparison is modulo the integer 3.",
+      "dependencies": "The a and b identifications use the respective series definitions. Int.ModEq is symmetric and identifies the reciprocal source clause.",
+      "hypotheses": "Both recognition predicates from the universal heading apply to this block, and the coefficient equations certify integrality.",
+      "nonvacuity": "The existence conjunct supplies a pair, and the coefficient equalities require each congruence to refer to its actual coefficients.",
+      "quantifiers": "The first block is for every natural n without a positive-index hypothesis, exactly the stated lower bound zero.",
+      "scope_and_credit": "The A382319 COMMENTS conjecture reverses the sides of this exact clause. A382318 additionally contains both vanishing congruences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The excluded n equal to zero would give degree one, whose coefficient is one in the source example and whose contribution comes from X.",
+      "clause": "residue-one",
+      "conclusion": "The first modular conjunct of the second block is a(3n+1) congruent to zero, matching the second A382318 COMMENTS clause.",
+      "definitions": "In this block, u is the integer representative of coeff (3*n+1) A, and u congruent to zero modulo 3 means divisibility by three.",
+      "dependencies": "The typing of the integer witnesses and the coefficient equalities make this an integer congruence of A’s coefficients.",
+      "hypotheses": "The two definitional hypotheses are carried from the enclosing universal quantifier, and the range premise is applied before choosing witnesses.",
+      "nonvacuity": "The first permitted degree is four. The existential witness is attached to its actual coefficient and recurs for each allowed index.",
+      "quantifiers": "The second block is universal over natural n subject to 1 ≤ n, and the first integer witness in it corresponds to degree 3n+1.",
+      "scope_and_credit": "This residue-one assertion belongs to the A382318 COMMENTS conjecture and adds scope beyond the reciprocal A382319 statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first required degree is five. The source example gives a zero coefficient at degree two, which is outside this clause’s stipulated range.",
+      "clause": "residue-two",
+      "conclusion": "The second modular conjunct of the second block is a(3n+2) congruent to zero, matching the third A382318 COMMENTS clause.",
+      "definitions": "In this block, v is the integer representative of coeff (3*n+2) A, and v congruent to zero modulo 3 means divisibility by three.",
+      "dependencies": "The claim uses the second coefficient equality and the second integer modulus comparison in this same block.",
+      "hypotheses": "The enclosing pair satisfies both defining predicates. The shared lower bound from the source applies to the residue-two clause as well.",
+      "nonvacuity": "The pair existence requirement and the integer equality for v ensure the result concerns actual coefficients at all allowed indices.",
+      "quantifiers": "The second block is universal over natural n subject to 1 ≤ n, and the second integer witness in it corresponds to degree 3n+2.",
+      "scope_and_credit": "This residue-two assertion belongs to the A382318 COMMENTS conjecture and is independent of the A382319 COMMENTS direction swap.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5c1d07d583edaa62eefa1b56c6aff1d817958b20c449cab389fc1dbd8148d3db",
+  "repository": "lean4human/L4H-20261210-115011-FB64-HannaA382318LambertCubeModThree",
+  "reviewer_operation": "site-review--9joMX7MZGqEnDWRhF8aA8gYIFSAhmPMb65OgfStnCM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen original statement and definitions cover both OEIS generating equations, their degree-one starts and all three A382318 COMMENTS clauses. The audit checks existence, all solution pairs, the exact two index ranges and the integer coefficient witnesses. A382319 COMMENTS repeats the first clause with reversed sides. The asymptotic and general-prime extension have separate coordinates and lie outside this source claim.",
+  "source_digest": "6a2e881aac842249ae2899b9550fa26bd25e3f39986beae5df0f88e5d7d1a83d",
+  "target_id": "proposition"
+}
